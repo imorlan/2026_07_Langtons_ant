@@ -1,5 +1,7 @@
 // https://editor.p5js.org/codingtrain/sketches/svbAzt8sb
 
+const tamano = 15;
+
 let grid;
 let x;
 let y;
@@ -17,6 +19,7 @@ function setup() {
   x = width / 2;
   y = height / 2;
   dir = ANTUP;
+  background (random(255),random(255),random(255), 80);
 }
 
 function turnRight() {
@@ -69,10 +72,13 @@ function draw() {
       grid[x][y] = 0;
     }
 
-    stroke(color(255));
+    stroke(color(random(255),random(255),random(255)));
     if (grid[x][y] == 1) {
-      stroke(color(0));
+      stroke(color(random(255),random(255),random(255)));
     }
+    //noStroke();
+    fill(color(random(255),random(255),random(255)));
+    ellipse(x, y, tamano);
     point(x, y);
     moveForward();
   }
